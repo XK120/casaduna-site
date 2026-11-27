@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 
 # Paste the public Google Calendar ID here (e.g. abc123@group.calendar.google.com) to show live availability.
-CALENDAR_ID = ''
+CALENDAR_ID = 'fn6env2a99t8oq7354bmem1jug@group.calendar.google.com'
 CALENDAR_TZ = 'America/Mazatlan'
 
 NAV = ['houses', 'gallery', 'experiences', 'la-ventana', 'rates']
