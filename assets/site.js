@@ -83,4 +83,141 @@
       });
     }
   });
+
+  // Prefill the inquiry form from ?arrival=&departure= (set by the availability calendar)
+  (function () {
+    var q = new URLSearchParams(window.location.search);
+    ['arrival', 'departure', 'adults', 'children'].forEach(function (k) {
+      var v = q.get(k), el = document.querySelector('form.inquiry [name="' + k + '"]');
+      if (v && el && /^[\d-]+$/.test(v)) el.value = v;
+    });
+  })();
+
+  // Availability calendar (reads data/availability.json, which holds booked dates only)
+  var box = document.querySelector('[data-availability]');
+  if (box) {
+    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var DOW = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    var addDays = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    var nice = function (s) { var d = parse(s); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+    function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+
+    var monthsEl = box.querySelector('.avail__months');
+    var statusEl = box.querySelector('.avail__status');
+    var goBtn = box.querySelector('.avail__go');
+    var clearBtn = box.querySelector('.avail__clear');
+    var prev = box.querySelector('[data-prev]'), next = box.querySelector('[data-next]');
+    var data, booked = {}, today, first, offset = 0, perPage = 3, maxOffset = 15, start = null, end = null;
+
+    function closed(d) {
+      if (!data || !data.closed) return false;
+      var m = d.getMonth() + 1, day = d.getDate(), f = data.closed.from, t = data.closed.to;
+      var v = m * 100 + day, a = f[0] * 100 + f[1], b = t[0] * 100 + t[1];
+      return a <= b ? (v >= a && v <= b) : (v >= a || v <= b);
+    }
+    function state(d) {
+      var k = iso(d);
+      if (d < today) return 'past';
+      if (booked[k]) return 'booked';
+      if (closed(d)) return 'closed';
+      return 'open';
+    }
+    // Last date a guest could check out on, if they arrive on `s`
+    function lastCheckout(s) {
+      var d = addDays(s, 1);
+      for (var i = 0; i < 120; i++) {
+        if (state(addDays(d, -1)) !== 'open' && i > 0) return addDays(d, -1);
+        if (state(d) !== 'open') return d;
+        d = addDays(d, 1);
+      }
+      return d;
+    }
+
+    function render() {
+      monthsEl.innerHTML = '';
+      var limit = start && !end ? lastCheckout(parse(start)) : null;
+      for (var m = 0; m < perPage; m++) {
+        var base = new Date(first.getFullYear(), first.getMonth() + offset + m, 1);
+        var wrap = document.createElement('div');
+        var title = document.createElement('p');
+        title.className = 'month__title';
+        title.textContent = MONTHS[base.getMonth()] + ' ' + base.getFullYear();
+        var grid = document.createElement('div');
+        grid.className = 'month__grid';
+        DOW.forEach(function (n) { var h = document.createElement('span'); h.className = 'month__dow'; h.textContent = n; grid.appendChild(h); });
+        var lead = (base.getDay() + 6) % 7;
+        for (var i = 0; i < lead; i++) grid.appendChild(document.createElement('span'));
+        var days = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
+        for (var dd = 1; dd <= days; dd++) {
+          var d = new Date(base.getFullYear(), base.getMonth(), dd), k = iso(d), st = state(d);
+          var label = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+          var cell, pickable;
+          if (start && !end) pickable = d > parse(start) && d <= limit;
+          else pickable = st === 'open';
+          if (pickable) {
+            cell = document.createElement('button');
+            cell.type = 'button';
+            cell.setAttribute('data-date', k);
+            cell.setAttribute('aria-label', label + (start && !end ? ', check out' : ', available'));
+          } else {
+            cell = document.createElement('span');
+            cell.setAttribute('aria-label', label + (st === 'booked' ? ', booked' : st === 'closed' ? ', closed for the season' : st === 'past' ? '' : ', not available for this stay'));
+          }
+          cell.className = 'day is-' + st;
+          if (start && !end && pickable && st !== 'open') cell.className = 'day is-checkout';
+          if (k === start) cell.className += ' is-start';
+          if (k === end) cell.className += ' is-end';
+          if (start && end && k > start && k < end) cell.className += ' is-range';
+          cell.textContent = dd;
+          grid.appendChild(cell);
+        }
+        wrap.appendChild(title); wrap.appendChild(grid); monthsEl.appendChild(wrap);
+      }
+      prev.disabled = offset <= 0;
+      next.disabled = offset >= maxOffset;
+      if (!start) {
+        statusEl.innerHTML = 'Tap your <strong>arrival</strong> date to start.';
+      } else if (!end) {
+        statusEl.innerHTML = 'Arriving <strong>' + nice(start) + '</strong>. Now tap your <strong>departure</strong> date.';
+      } else {
+        var nights = Math.round((parse(end) - parse(start)) / 864e5);
+        statusEl.innerHTML = '<strong>' + nice(start) + ' to ' + nice(end) + '</strong>, ' + nights + ' night' + (nights === 1 ? '' : 's') + '. Looks open!';
+      }
+      goBtn.hidden = !(start && end);
+      clearBtn.hidden = !start;
+      if (start && end) goBtn.href = 'inquire.html?arrival=' + start + '&departure=' + end;
+    }
+
+    monthsEl.addEventListener('click', function (e) {
+      var k = e.target.getAttribute && e.target.getAttribute('data-date');
+      if (!k) return;
+      if (!start || end) { start = k; end = null; }
+      else end = k;
+      render();
+    });
+    clearBtn.addEventListener('click', function () { start = end = null; render(); });
+    prev.addEventListener('click', function () { offset = Math.max(0, offset - perPage); render(); });
+    next.addEventListener('click', function () { offset = Math.min(maxOffset, offset + perPage); render(); });
+
+    fetch(box.getAttribute('data-availability'), { cache: 'no-cache' })
+      .then(function (r) { return r.json(); })
+      .then(function (json) {
+        data = json;
+        (json.booked || []).forEach(function (k) { booked[k] = true; });
+        var now = new Date(); today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        first = new Date(today.getFullYear(), today.getMonth(), 1);
+        maxOffset = Math.max(0, (json.months_ahead || 18) - perPage);
+        if (json.updated) {
+          var u = box.querySelector('.avail__updated');
+          u.textContent = 'Updated ' + new Date(json.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' from our booking calendar.';
+        }
+        render();
+        if (!json.updated) statusEl.innerHTML = 'Booked dates are being connected and will appear shortly. <a href="inquire.html">Send us your dates</a> and we\'ll confirm.';
+      })
+      .catch(function () {
+        statusEl.innerHTML = 'The calendar couldn\'t load just now. <a href="inquire.html">Send us your dates</a> and we\'ll check for you.';
+      });
+  }
 })();

@@ -46,7 +46,7 @@ h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
 .confirm{display:inline-block;background:#FBEBC8;color:#6B4A0E;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1.4;padding:2px 8px;border-radius:3px;vertical-align:middle;font-style:normal;text-transform:none}
 
 /* Buttons & links */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;letter-spacing:.01em}
+.btn{background:transparent;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;font:inherit;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;letter-spacing:.01em}
 .btn--primary{background:var(--teal);color:#fff}.btn--primary:hover{background:var(--teal-dark);color:#fff}
 .btn--light{background:#fff;color:var(--deep)}.btn--light:hover{background:var(--sand-2);color:var(--deep)}
 .btn--ghost{border-color:rgba(255,255,255,.8);color:#fff;font-weight:500}.btn--ghost:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -232,3 +232,35 @@ h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
 .cta-band .h2{margin-left:auto;margin-right:auto;max-width:760px}
 .cta-band .body{max-width:560px;margin:0 auto 32px}
 .cta-band .btn-row{justify-content:center}
+
+/* Availability calendar */
+.avail{background:#fff;border:1px solid var(--line);padding:28px}
+.avail__top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.avail__legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--ink-2)}
+.avail__legend span{display:inline-flex;align-items:center;gap:8px}
+.swatch{width:18px;height:18px;border:1px solid var(--line);display:inline-block}
+.swatch--open{background:#fff}
+.swatch--booked{background:#E4DDD2;border-color:#D6CDBF}
+.swatch--closed{background:repeating-linear-gradient(135deg,#F3F0EA 0 4px,#DCD6CC 4px 8px)}
+.swatch--pick{background:var(--teal);border-color:var(--teal)}
+.avail__nav{display:flex;gap:8px}
+.avail__nav button{min-width:44px;min-height:44px;border:1px solid var(--field);background:#fff;font:inherit;cursor:pointer;padding:0 14px}
+.avail__nav button:disabled{opacity:.35;cursor:default}
+.avail__months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:32px}
+.month__title{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:10px}
+.month__grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.month__dow{font-size:12px;text-align:center;color:var(--muted);padding-bottom:4px;letter-spacing:.06em}
+.day{aspect-ratio:1/1;min-height:36px;display:flex;align-items:center;justify-content:center;font-size:14px;border:0;background:#fff;color:var(--ink);font-family:inherit;padding:0;position:relative}
+button.day{cursor:pointer;border:1px solid transparent}
+button.day:hover{border-color:var(--teal)}
+.day.is-past{color:#B5B0A8}
+.day.is-booked{background:#E4DDD2;color:#857D70;text-decoration:line-through;text-decoration-color:rgba(133,125,112,.6)}
+.day.is-closed{background:repeating-linear-gradient(135deg,#F3F0EA 0 4px,#DCD6CC 4px 8px);color:#857D70}
+.day.is-start,.day.is-end{background:var(--teal);color:#fff}
+.day.is-range{background:#CFE6EA;color:var(--ink)}
+.day.is-checkout{border:1px dashed var(--teal)}
+.avail__foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.avail__status{font-size:16px;color:var(--ink-2)}
+.avail__status strong{color:var(--ink)}
+.avail__updated{font-size:13px;color:var(--muted);margin-top:14px}
+@media (max-width:640px){.avail{padding:18px}.day{min-height:40px}}

@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=e7e250ac">
+<link rel="stylesheet" href="assets/site.css?v=1c087e88">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -59,10 +59,32 @@
         <p class="eyebrow">Availability</p>
         <h2 class="h2" style="margin:0">Open dates</h2>
       </div>
-      <p class="body">Booked dates show on the calendar. Found a gap you like? Send us an inquiry and we'll hold it while we talk.</p>
+      <p class="body">Tap an arrival and a departure date to check a stay, then send it straight to us. We'll hold the dates while we talk.</p>
     </div>
-    <div class="calendar-frame"><iframe title="Casa Duna availability" src="https://calendar.google.com/calendar/embed?src=fn6env2a99t8oq7354bmem1jug%40group.calendar.google.com&ctz=America/Mazatlan&mode=MONTH&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0&wkst=1&bgcolor=%23ffffff&color=%230F5C6B" loading="lazy"></iframe></div>
-    <div class="btn-row" style="margin-top:28px"><a class="btn btn--primary" href="inquire.html">Inquire about dates</a></div>
+    <div class="avail" data-availability="data/availability.json">
+  <div class="avail__top">
+    <div class="avail__legend" aria-hidden="true">
+      <span><i class="swatch swatch--open"></i>Available</span>
+      <span><i class="swatch swatch--booked"></i>Booked</span>
+      <span><i class="swatch swatch--closed"></i>Closed for the season</span>
+      <span><i class="swatch swatch--pick"></i>Your dates</span>
+    </div>
+    <div class="avail__nav">
+      <button type="button" data-prev aria-label="Earlier months">&#8592;</button>
+      <button type="button" data-next aria-label="Later months">&#8594;</button>
+    </div>
+  </div>
+  <div class="avail__months"><noscript><p>Turn on JavaScript to see the calendar, or <a href="inquire.html">send us your dates</a>.</p></noscript></div>
+  <div class="avail__foot">
+    <p class="avail__status" aria-live="polite">Loading the calendar&#8230;</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn--outline avail__clear" hidden>Clear</button>
+      <a class="btn btn--primary avail__go" href="inquire.html" hidden>Inquire about these dates</a>
+    </div>
+  </div>
+  <p class="avail__updated"></p>
+</div>
+
   </div>
 </section>
 
@@ -154,6 +176,6 @@
     <span style="display:flex;gap:20px"><a href="rates.html#policies">Booking terms</a></span>
   </div>
 </footer>
-<script src="assets/site.js?v=e7e250ac" defer></script>
+<script src="assets/site.js?v=1c087e88" defer></script>
 </body>
 </html>

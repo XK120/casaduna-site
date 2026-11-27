@@ -7,25 +7,15 @@ import re, pathlib, datetime, hashlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 
-# Paste the public Google Calendar ID here (e.g. abc123@group.calendar.google.com) to show live availability.
-CALENDAR_ID = 'fn6env2a99t8oq7354bmem1jug@group.calendar.google.com'
-CALENDAR_TZ = 'America/Mazatlan'
-
 NAV = ['houses', 'gallery', 'experiences', 'la-ventana', 'rates']
 
 def partial(name):
     return (SRC / 'partials' / f'{name}.html').read_text()
 
 def calendar_html():
-    if CALENDAR_ID:
-        from urllib.parse import quote
-        src = (f'https://calendar.google.com/calendar/embed?src={quote(CALENDAR_ID)}'
-               f'&ctz={quote(CALENDAR_TZ)}&mode=MONTH&showTitle=0&showPrint=0&showTabs=1&showCalendars=0&showTz=0'
-               '&wkst=1&bgcolor=%23ffffff&color=%230F5C6B')
-        return f'<div class="calendar-frame"><iframe title="Casa Duna availability" src="{src}" loading="lazy"></iframe></div>'
-    return ('<div class="calendar-frame calendar-placeholder"><p class="h3" style="margin:0">Availability calendar</p>'
-            '<p>The live calendar appears here once the public Casa Duna calendar is connected.</p>'
-            '<p><span class="confirm">Waiting for the new public Google Calendar</span></p></div>')
+    """Our own availability calendar. Booked dates come from data/availability.json,
+    which src/fetch_availability.py refreshes from the Google Calendar every hour (see .github/workflows)."""
+    return partial('availability')
 
 def build():
     css_js = (ROOT/'assets/site.css').read_bytes() + (ROOT/'assets/site.js').read_bytes()
