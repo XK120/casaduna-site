@@ -264,3 +264,8 @@ button.day:hover{border-color:var(--teal)}
 .avail__status strong{color:var(--ink)}
 .avail__updated{font-size:13px;color:var(--muted);margin-top:14px}
 @media (max-width:640px){.avail{padding:18px}.day{min-height:40px}}
+
+/* Reviews */
+.review blockquote{font-family:var(--serif);font-size:24px;line-height:1.35;font-style:italic;color:var(--ink)}
+.review figcaption{margin-top:16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.legal ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px;color:var(--ink-2)}
