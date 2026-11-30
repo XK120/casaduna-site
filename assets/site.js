@@ -87,7 +87,7 @@
   // Prefill the inquiry form from ?arrival=&departure= (set by the availability calendar)
   (function () {
     var q = new URLSearchParams(window.location.search);
-    ['arrival', 'departure', 'adults', 'children'].forEach(function (k) {
+    ['arrival', 'departure'].forEach(function (k) {
       var v = q.get(k), el = document.querySelector('form.inquiry [name="' + k + '"]');
       if (v && el && /^[\d-]+$/.test(v)) el.value = v;
     });
