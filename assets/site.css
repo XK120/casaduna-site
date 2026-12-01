@@ -272,3 +272,57 @@ button.day:hover{border-color:var(--teal)}
 .review blockquote{font-family:var(--serif);font-size:24px;line-height:1.35;font-style:italic;color:var(--ink)}
 .review figcaption{margin-top:16px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .legal ol{padding-left:1.2em;display:flex;flex-direction:column;gap:14px;color:var(--ink-2)}
+
+/* ---- Home v2 (adventure) ---- */
+.hero2{position:relative;min-height:820px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background-size:cover;background-position:center 62%;overflow:hidden}
+.hero2 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,22,26,.55) 0%,rgba(10,22,26,0) 65%),linear-gradient(180deg,rgba(10,22,26,.6) 0%,rgba(10,22,26,.1) 30%,rgba(10,22,26,.25) 55%,rgba(10,22,26,.8) 100%)}
+.hero2__content{position:relative;z-index:2;padding:160px 5% 64px}
+.hero2 .eyebrow{color:#fff;font-size:14px;letter-spacing:.22em;margin-bottom:18px}
+.hero2 .h1{max-width:980px;font-size:clamp(48px,7vw,100px);line-height:1;margin:0}
+.hero2__sub{margin:24px 0 0;max-width:640px;font-size:20px;line-height:1.55;color:rgba(255,255,255,.95)}
+.hero2 .btn-row{margin-top:40px}
+.hero2__note{margin-top:14px;font-size:15px;color:rgba(255,255,255,.92)}
+@media (prefers-reduced-motion:reduce){.hero2 video,.bay video{display:none}}
+.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:end}
+.photo-pair img{width:100%;object-fit:cover;display:block}
+.photo-pair img:first-child{height:480px}.photo-pair img:last-child{height:380px}
+.adv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:24px}
+.adv-grid img{width:100%;height:340px;object-fit:cover;display:block;margin-bottom:18px}
+.adv-grid .h3{margin-bottom:6px}
+.bay{position:relative;height:560px;overflow:hidden;background:var(--deep);color:#fff}
+.bay video,.bay>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bay::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,26,0) 45%,rgba(10,22,26,.75) 100%)}
+.bay__text{position:absolute;z-index:2;left:5%;right:5%;bottom:48px;max-width:1280px;margin:0 auto}
+.bay__text .eyebrow{color:#fff;margin-bottom:12px}
+.bay__text .h2{margin:0}
+.kiters-list{list-style:none;margin:0 0 34px;padding:0;display:grid;gap:12px;color:rgba(255,255,255,.95)}
+.kiters-list li{padding-left:22px;position:relative}
+.kiters-list li::before{content:"";position:absolute;left:0;top:.8em;width:10px;height:2px;background:var(--ochre)}
+.season{overflow-x:auto}
+.season__grid{min-width:760px}
+.season__row{display:grid;grid-template-columns:200px repeat(12,minmax(0,1fr));gap:4px;margin-bottom:4px;align-items:stretch}
+.season__row--head{font-size:13px;color:var(--muted);margin-bottom:8px}
+.season__row--head span{text-align:center}
+.season__label{display:flex;align-items:center;font-weight:600;color:var(--deep);font-size:15px}
+.season__cell{min-height:44px;background:#E4E7E6}
+.season__cell--2{background:#0F5C6B}.season__cell--1{background:#6FB1BF}
+.legend{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;display:inline-block}
+.house-card img{width:100%;height:400px;object-fit:cover;display:block}
+.house-card{background:#fff}.house-card .card__body{padding:30px 32px 34px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:48px}
+.reviews blockquote{font-family:var(--serif);font-size:27px;line-height:1.35;color:var(--deep)}
+.reviews figcaption{margin-top:16px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.band-inquire{position:relative;background-size:cover;background-position:center;color:#fff}
+.band-inquire::before{content:"";position:absolute;inset:0;background:rgba(10,22,26,.72)}
+.band-inquire .container{position:relative}
+.band-inquire .eyebrow{color:var(--aqua)}
+.band-inquire a{color:#fff}
+.band-inquire .form{background:#fff;color:var(--deep)}
+/* Gallery captions */
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;font-size:14px;font-weight:500;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(10,22,26,.72));pointer-events:none}
+.gallery-note{margin-top:-8px;margin-bottom:20px;color:var(--muted);font-size:15px}
+.band-inquire .body{color:rgba(255,255,255,.95)}
+.band-inquire .form{padding:34px}
