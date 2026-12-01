@@ -326,3 +326,5 @@ button.day:hover{border-color:var(--teal)}
 .gallery-note{margin-top:-8px;margin-bottom:20px;color:var(--muted);font-size:15px}
 .band-inquire .body{color:rgba(255,255,255,.95)}
 .band-inquire .form{padding:34px}
+.exp-photo{width:100%;height:240px;object-fit:cover;display:block;margin-bottom:18px}.exp-photo--wide{height:320px;margin-bottom:24px}
+figure{margin:0}figcaption.small{margin-top:-8px}
