@@ -331,3 +331,6 @@ figure{margin:0}figcaption.small{margin-top:-8px}
 
 .map{display:block;width:100%;height:auto}
 .map-wrap{max-width:460px}
+
+.link-lg{font-size:1.35rem;padding-bottom:5px;border-bottom-width:2px}
+@media(max-width:600px){.link-lg{font-size:1.2rem}}
