@@ -335,3 +335,9 @@ figure{margin:0}figcaption.small{margin-top:-8px}
 .link-lg{font-size:1.35rem;padding-bottom:5px;border-bottom-width:2px}
 @media(max-width:600px){.link-lg{font-size:1.2rem}}
 .photo-pair img:first-child:last-child{grid-column:1/-1;height:520px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.season-m{display:none;width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.season-m th{font-size:13px;font-weight:600;color:var(--deep);text-align:center;padding:4px 2px;line-height:1.2}
+.season-m tbody th{text-align:left;width:48px}
+.season-m td.season__cell{height:30px;padding:0}
+@media(max-width:640px){.season{display:none}.season-m{display:table}}
