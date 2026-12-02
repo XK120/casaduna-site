@@ -334,3 +334,4 @@ figure{margin:0}figcaption.small{margin-top:-8px}
 
 .link-lg{font-size:1.35rem;padding-bottom:5px;border-bottom-width:2px}
 @media(max-width:600px){.link-lg{font-size:1.2rem}}
+.photo-pair img:first-child:last-child{grid-column:1/-1;height:520px}
