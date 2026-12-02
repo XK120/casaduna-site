@@ -341,3 +341,13 @@ figure{margin:0}figcaption.small{margin-top:-8px}
 .season-m tbody th{text-align:left;width:48px}
 .season-m td.season__cell{height:30px;padding:0}
 @media(max-width:640px){.season{display:none}.season-m{display:table}}
+.wind{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start}
+.wind__speed{font-family:var(--serif,Georgia,serif);font-size:64px;line-height:1;margin:6px 0 8px;color:var(--deep)}
+.wind__unit{font-size:20px;color:var(--muted)}
+.wind__sub{margin:0}
+.wind__bars{display:flex;align-items:flex-end;gap:2px;height:170px;border-bottom:1px solid var(--line,#ddd)}
+.wind__bars i{flex:1 1 0;min-width:0;background:#E4E7E6;display:block}
+.wind__days{display:flex;font-size:13px;color:var(--muted);margin:6px 0 14px}
+.wind__days span{border-left:1px solid var(--line,#ddd);padding-left:6px;box-sizing:border-box}
+.wind__note{margin-top:20px;max-width:760px}
+@media(max-width:700px){.wind{grid-template-columns:1fr;gap:24px}.wind__speed{font-size:52px}.wind__bars{height:130px}}

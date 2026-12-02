@@ -101,7 +101,7 @@
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
     var addDays = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
-    var nice = function (s) { var d = parse(s); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+    var nice = function (s) { var d = parse(s); return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }); };
     function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 
     var monthsEl = box.querySelector('.avail__months');
@@ -220,4 +220,45 @@
         statusEl.innerHTML = 'The calendar couldn\'t load just now. <a href="inquire.html">Send us your dates</a> and we\'ll check for you.';
       });
   }
+})();
+
+/* Wind forecast (Open-Meteo, no key). Renders 72 hours of bars plus a "right now" reading. */
+(function () {
+  var root = document.getElementById('wind-widget');
+  if (!root) return;
+  var q = function (n) { return root.querySelector('[data-wind="' + n + '"]'); };
+  var dirs = ['north', 'north-northeast', 'northeast', 'east-northeast', 'east', 'east-southeast', 'southeast', 'south-southeast', 'south', 'south-southwest', 'southwest', 'west-southwest', 'west', 'west-northwest', 'northwest', 'north-northwest'];
+  function color(k) { return k >= 25 ? '#D19A3A' : k >= 15 ? '#0F5C6B' : k >= 12 ? '#6FB1BF' : '#E4E7E6'; }
+  function mood(k) {
+    if (k < 8) return 'Calm. Perfect for paddling.';
+    if (k < 12) return 'Light breeze.';
+    if (k < 15) return 'Foil and light-wind kiting.';
+    if (k < 25) return 'Great kiting wind.';
+    return 'Strong. Experienced riders only.';
+  }
+  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + root.dataset.lat + '&longitude=' + root.dataset.lon +
+    '&hourly=wind_speed_10m,wind_gusts_10m&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m' +
+    '&wind_speed_unit=kn&timezone=America%2FMazatlan&forecast_days=4';
+  fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var c = d.current, h = d.hourly;
+    var now = Math.round(c.wind_speed_10m), gust = Math.round(c.wind_gusts_10m);
+    q('speed').textContent = now;
+    q('dir').textContent = 'From the ' + dirs[Math.round(c.wind_direction_10m / 22.5) % 16] + ', gusting ' + gust + '. ' + mood(c.wind_speed_10m);
+    var start = h.time.indexOf(c.time.slice(0, 13) + ':00');
+    if (start < 0) start = 0;
+    var end = Math.min(start + 72, h.time.length), max = 30;
+    for (var i = start; i < end; i++) max = Math.max(max, h.wind_speed_10m[i]);
+    var bars = q('bars'), days = q('days'), html = '', dh = '', last = '', run = 0;
+    for (i = start; i < end; i++) {
+      var v = h.wind_speed_10m[i], t = h.time[i], day = t.slice(0, 10);
+      html += '<i title="' + new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric' }) + ': ' + Math.round(v) + ' kn" style="height:' + Math.max(2, (v / max) * 100) + '%;background:' + color(v) + '"></i>';
+      if (day !== last) { if (last) dh += '<span style="width:' + (run / (end - start) * 100) + '%">' + lab(last) + '</span>'; last = day; run = 0; }
+      run++;
+    }
+    dh += '<span style="width:' + (run / (end - start) * 100) + '%">' + lab(last) + '</span>';
+    function lab(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }); }
+    bars.innerHTML = html; days.innerHTML = dh;
+  }).catch(function () {
+    q('dir').innerHTML = 'The forecast couldn\'t load just now. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">See it on Windy</a>.';
+  });
 })();
