@@ -351,3 +351,4 @@ figure{margin:0}figcaption.small{margin-top:-8px}
 .wind__days span{border-left:1px solid var(--line,#ddd);padding-left:6px;box-sizing:border-box}
 .wind__note{margin-top:20px;max-width:760px}
 @media(max-width:700px){.wind{grid-template-columns:1fr;gap:24px}.wind__speed{font-size:52px}.wind__bars{height:130px}}
+html{scroll-padding-top:80px}

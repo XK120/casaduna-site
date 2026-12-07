@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8b5cf7f9">
+<link rel="stylesheet" href="assets/site.css?v=42e615e6">
 </head>
 <body>
 <a class="sr-only" href="#main">Skip to content</a>
@@ -26,6 +26,7 @@
       <a href="gallery.html">Gallery</a>
       <a href="experiences.html">Experiences</a>
       <a href="la-ventana.html">La Ventana</a>
+      <a href="index.html#wind">Wind Forecast</a>
       <a href="rates.html">Rates &amp; Availability</a>
       <span class="lang"><a href="#" aria-current="true">EN</a><span aria-hidden="true">/</span><span title="Spanish version coming soon" style="opacity:.6">ES</span></span>
       <a class="btn btn--ghost" href="inquire.html">Check dates</a>
@@ -140,6 +141,27 @@
 <tr><th scope="row">Dec</th><td class="season__cell season__cell--2"><span class="sr">Best</span></td><td class="season__cell season__cell--2"><span class="sr">Best</span></td><td class="season__cell season__cell--2"><span class="sr">Best</span></td><td class="season__cell season__cell--2"><span class="sr">Best</span></td><td class="season__cell season__cell--2"><span class="sr">Best</span></td></tr>
 </tbody></table>
     <div class="legend" aria-hidden="true"><span><i style="background:#0F5C6B"></i>Best</span><span><i style="background:#6FB1BF"></i>Good</span><span><i style="background:#E4E7E6"></i>Less so</span></div>
+
+  </div>
+</section>
+
+<section class="section" id="wind">
+  <div class="container">
+    <h2 class="h2" style="max-width:760px;margin-bottom:12px">Wind Forecast</h2>
+    <p class="body" style="max-width:700px;margin-bottom:36px">Kiters live by this number. Steady winds of 15 to 25 knots are the sweet spot, and most mornings stay calm for paddling.</p>
+    <div class="wind" id="wind-widget" data-lat="24.05" data-lon="-109.95">
+  <div class="wind__now" aria-live="polite">
+    <p class="meta">Right now</p>
+    <p class="wind__speed"><span data-wind="speed">--</span><span class="wind__unit"> knots</span></p>
+    <p class="body wind__sub"><span data-wind="dir">Loading the forecast</span></p>
+  </div>
+  <div class="wind__chart">
+    <div class="wind__bars" data-wind="bars" role="img" aria-label="Hourly wind forecast for the next 72 hours, in knots"></div>
+    <div class="wind__days" data-wind="days" aria-hidden="true"></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#E4E7E6"></i>Under 12</span><span><i style="background:#6FB1BF"></i>12 to 15</span><span><i style="background:#0F5C6B"></i>15 to 25</span><span><i style="background:#D19A3A"></i>Over 25</span></div>
+  </div>
+</div>
+<p class="small wind__note">Hourly forecast for La Ventana, in knots, at local time. Wind builds through the afternoon on most winter days. Forecast data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">Open on Windy</a> for a detailed map.</p>
 
   </div>
 </section>
@@ -285,6 +307,6 @@
     <span style="display:flex;gap:20px"><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Policy</a></span>
   </div>
 </footer>
-<script src="assets/site.js?v=8b5cf7f9" defer></script>
+<script src="assets/site.js?v=42e615e6" defer></script>
 </body>
 </html>
