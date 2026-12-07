@@ -243,6 +243,8 @@
     var c = d.current, h = d.hourly;
     var now = Math.round(c.wind_speed_10m), gust = Math.round(c.wind_gusts_10m);
     q('speed').textContent = now;
+    q('arrow').removeAttribute('hidden');
+    q('needle').setAttribute('transform', 'rotate(' + ((c.wind_direction_10m + 180) % 360) + ' 50 50)');
     q('dir').textContent = 'From the ' + dirs[Math.round(c.wind_direction_10m / 22.5) % 16] + ', gusting ' + gust + '. ' + mood(c.wind_speed_10m);
     var start = h.time.indexOf(c.time.slice(0, 13) + ':00');
     if (start < 0) start = 0;

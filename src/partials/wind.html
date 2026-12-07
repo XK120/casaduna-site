@@ -2,6 +2,11 @@
   <div class="wind__now" aria-live="polite">
     <p class="meta">Right now</p>
     <p class="wind__speed"><span data-wind="speed">--</span><span class="wind__unit"> knots</span></p>
+    <svg class="wind__arrow" data-wind="arrow" viewBox="0 0 100 100" role="img" aria-label="Wind direction arrow" hidden>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+      <text x="50" y="15" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".6">N</text>
+      <g data-wind="needle"><path d="M50 22 L64 62 L50 54 L36 62 Z" fill="#0F5C6B"/></g>
+    </svg>
     <p class="body wind__sub"><span data-wind="dir">Loading the forecast</span></p>
   </div>
   <div class="wind__chart">
@@ -9,5 +14,8 @@
     <div class="wind__days" data-wind="days" aria-hidden="true"></div>
     <div class="legend" aria-hidden="true"><span><i style="background:#E4E7E6"></i>Under 12</span><span><i style="background:#6FB1BF"></i>12 to 15</span><span><i style="background:#0F5C6B"></i>15 to 25</span><span><i style="background:#D19A3A"></i>Over 25</span></div>
   </div>
+</div>
+<div class="wind__map">
+  <iframe title="Live wind map of La Ventana from Windy" loading="lazy" src="https://embed.windy.com/embed.html?type=map&amp;location=coordinates&amp;metricRain=default&amp;metricTemp=default&amp;metricWind=kt&amp;zoom=10&amp;overlay=wind&amp;product=ecmwf&amp;level=surface&amp;lat=24.05&amp;lon=-109.98&amp;detailLat=24.05&amp;detailLon=-109.98&amp;marker=true&amp;message=true" frameborder="0"></iframe>
 </div>
 <p class="small wind__note">Hourly forecast for La Ventana, in knots, at local time. Wind builds through the afternoon on most winter days. Forecast data by <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">Open on Windy</a> for a detailed map.</p>
