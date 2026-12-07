@@ -33,7 +33,9 @@ def build():
         for n in NAV:
             header = header.replace('{{cur_%s}}' % n, ' aria-current="page"' if meta.get('nav') == n else '')
         html = partial('head') + header + '<main id="main">\n' + body.strip() + '\n</main>\n' + partial('footer')
-        for k, v in {'title': meta['title'], 'description': meta['description'], 'version': version, 'year': year}.items():
+        canonical = 'https://casaduna.com/' + ('' if page.stem == 'index' else page.stem + '.html')
+        robots = '<meta name="robots" content="%s">\n' % meta['robots'] if meta.get('robots') else ''
+        for k, v in {'robots': robots, 'canonical': canonical, 'title': meta['title'], 'description': meta['description'], 'version': version, 'year': year}.items():
             html = html.replace('{{%s}}' % k, v)
         leftover = re.findall(r'\{\{[^}]*\}\}', html)
         if leftover:
