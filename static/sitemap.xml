@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://casaduna.com/</loc></url>
-  <url><loc>https://casaduna.com/houses.html</loc></url>
-  <url><loc>https://casaduna.com/gallery.html</loc></url>
-  <url><loc>https://casaduna.com/experiences.html</loc></url>
-  <url><loc>https://casaduna.com/la-ventana.html</loc></url>
-  <url><loc>https://casaduna.com/rates.html</loc></url>
-  <url><loc>https://casaduna.com/inquire.html</loc></url>
-  <url><loc>https://casaduna.com/terms.html</loc></url>
-  <url><loc>https://casaduna.com/privacy.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://casaduna.com/</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/"/></url>
+  <url><loc>https://casaduna.com/es/</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/"/></url>
+  <url><loc>https://casaduna.com/houses.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/houses.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/houses.html"/></url>
+  <url><loc>https://casaduna.com/es/houses.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/houses.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/houses.html"/></url>
+  <url><loc>https://casaduna.com/gallery.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/gallery.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/gallery.html"/></url>
+  <url><loc>https://casaduna.com/es/gallery.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/gallery.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/gallery.html"/></url>
+  <url><loc>https://casaduna.com/experiences.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/experiences.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/experiences.html"/></url>
+  <url><loc>https://casaduna.com/es/experiences.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/experiences.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/experiences.html"/></url>
+  <url><loc>https://casaduna.com/la-ventana.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/la-ventana.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/la-ventana.html"/></url>
+  <url><loc>https://casaduna.com/es/la-ventana.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/la-ventana.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/la-ventana.html"/></url>
+  <url><loc>https://casaduna.com/rates.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/rates.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/rates.html"/></url>
+  <url><loc>https://casaduna.com/es/rates.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/rates.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/rates.html"/></url>
+  <url><loc>https://casaduna.com/inquire.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/inquire.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/inquire.html"/></url>
+  <url><loc>https://casaduna.com/es/inquire.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/inquire.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/inquire.html"/></url>
+  <url><loc>https://casaduna.com/terms.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/terms.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/terms.html"/></url>
+  <url><loc>https://casaduna.com/es/terms.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/terms.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/terms.html"/></url>
+  <url><loc>https://casaduna.com/privacy.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/privacy.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/privacy.html"/></url>
+  <url><loc>https://casaduna.com/es/privacy.html</loc><xhtml:link rel="alternate" hreflang="en" href="https://casaduna.com/privacy.html"/><xhtml:link rel="alternate" hreflang="es" href="https://casaduna.com/es/privacy.html"/></url>
 </urlset>

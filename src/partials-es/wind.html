@@ -1,0 +1,21 @@
+<div class="wind" id="wind-widget" data-lat="24.05" data-lon="-109.95">
+  <div class="wind__now" aria-live="polite">
+    <p class="meta">Ahora mismo</p>
+    <p class="wind__speed"><span data-wind="speed">--</span><span class="wind__unit"> nudos</span></p>
+    <svg class="wind__arrow" data-wind="arrow" viewBox="0 0 100 100" role="img" aria-label="Flecha de dirección del viento" hidden>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+      <text x="50" y="15" text-anchor="middle" font-size="11" fill="currentColor" fill-opacity=".6">N</text>
+      <g data-wind="needle"><path d="M50 22 L64 62 L50 54 L36 62 Z" fill="#0F5C6B"/></g>
+    </svg>
+    <p class="body wind__sub"><span data-wind="dir">Cargando el pronóstico</span></p>
+  </div>
+  <div class="wind__chart">
+    <div class="wind__bars" data-wind="bars" role="img" aria-label="Pronóstico de viento por hora para las próximas 72 horas, en nudos"></div>
+    <div class="wind__days" data-wind="days" aria-hidden="true"></div>
+    <div class="legend" aria-hidden="true"><span><i style="background:#E4E7E6"></i>Menos de 12</span><span><i style="background:#6FB1BF"></i>12 a 15</span><span><i style="background:#0F5C6B"></i>15 a 25</span><span><i style="background:#D19A3A"></i>Más de 25</span></div>
+  </div>
+</div>
+<div class="wind__map">
+  <iframe title="Mapa de viento en vivo de La Ventana, de Windy" loading="lazy" src="https://embed.windy.com/embed.html?type=map&amp;location=coordinates&amp;metricRain=default&amp;metricTemp=default&amp;metricWind=kt&amp;zoom=10&amp;overlay=wind&amp;product=ecmwf&amp;level=surface&amp;lat=24.05&amp;lon=-109.98&amp;detailLat=24.05&amp;detailLon=-109.98&amp;marker=true&amp;message=true" frameborder="0"></iframe>
+</div>
+<p class="small wind__note">Pronóstico por hora para La Ventana, en nudos y hora local. En la mayoría de los días de invierno el viento sube durante la tarde. Datos del pronóstico: <a href="https://open-meteo.com/" rel="noopener">Open-Meteo</a>. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">Abra Windy</a> para ver un mapa detallado.</p>

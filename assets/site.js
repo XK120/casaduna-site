@@ -1,4 +1,44 @@
 // Casa Duna – small enhancements. The site works without JavaScript; this adds the menu, tabs, lightbox and form helpers.
+/* Language table: English by default, Spanish when <html lang="es"> */
+var LANG = (document.documentElement.lang || 'en').slice(0, 2) === 'es' ? 'es' : 'en';
+var LOC = LANG === 'es' ? 'es-MX' : 'en-US';
+var TX = {
+  en: {
+    photoViewer: 'Photo viewer', prev: 'Previous photo', next: 'Next photo', close: 'Close',
+    months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+    dow: ['Mo','Tu','We','Th','Fr','Sa','Su'],
+    checkout: ', check out', available: ', available', booked: ', booked', closed: ', closed for the season', unavailable: ', not available for this stay',
+    tapArrival: 'Tap your <strong>arrival</strong> date to start.',
+    arriving: function (a) { return 'Arriving <strong>' + a + '</strong>. Now tap your <strong>departure</strong> date.'; },
+    range: function (a, b, n) { return '<strong>' + a + ' to ' + b + '</strong>, ' + n + ' night' + (n === 1 ? '' : 's') + '. Looks open!'; },
+    added: ' We\u2019ve added them to the form below.',
+    updated: function (s) { return 'Updated ' + s + ' from our booking calendar.'; },
+    connecting: 'Booked dates are being connected and will appear shortly. <a href="inquire.html">Send us your dates</a> and we\'ll confirm.',
+    calFail: 'The calendar couldn\'t load just now. <a href="inquire.html">Send us your dates</a> and we\'ll check for you.',
+    dirs: ['north', 'north-northeast', 'northeast', 'east-northeast', 'east', 'east-southeast', 'southeast', 'south-southeast', 'south', 'south-southwest', 'southwest', 'west-southwest', 'west', 'west-northwest', 'northwest', 'north-northwest'],
+    mood: ['Calm. Perfect for paddling.', 'Light breeze.', 'Foil and light-wind kiting.', 'Great kiting wind.', 'Strong. Experienced riders only.'],
+    windNow: function (dir, gust, mood) { return 'From the ' + dir + ', gusting ' + gust + '. ' + mood; },
+    windFail: 'The forecast couldn\'t load just now. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">See it on Windy</a>.'
+  },
+  es: {
+    photoViewer: 'Visor de fotos', prev: 'Foto anterior', next: 'Foto siguiente', close: 'Cerrar',
+    months: ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+    dow: ['Lu','Ma','Mi','Ju','Vi','Sá','Do'],
+    checkout: ', salida', available: ', disponible', booked: ', reservado', closed: ', cerrado por la temporada', unavailable: ', no disponible para esta estancia',
+    tapArrival: 'Toque su fecha de <strong>llegada</strong> para comenzar.',
+    arriving: function (a) { return 'Llegada: <strong>' + a + '</strong>. Ahora toque su fecha de <strong>salida</strong>.'; },
+    range: function (a, b, n) { return '<strong>' + a + ' al ' + b + '</strong>, ' + n + ' noche' + (n === 1 ? '' : 's') + '. ¡Hay disponibilidad!'; },
+    added: ' Ya las agregamos al formulario de abajo.',
+    updated: function (s) { return 'Actualizado el ' + s + ' desde nuestro calendario de reservaciones.'; },
+    connecting: 'Estamos conectando las fechas reservadas y aparecerán en breve. <a href="inquire.html">Envíenos sus fechas</a> y se las confirmamos.',
+    calFail: 'No pudimos cargar el calendario en este momento. <a href="inquire.html">Envíenos sus fechas</a> y las revisamos por usted.',
+    dirs: ['norte', 'norte-noreste', 'noreste', 'este-noreste', 'este', 'este-sureste', 'sureste', 'sur-sureste', 'sur', 'sur-suroeste', 'suroeste', 'oeste-suroeste', 'oeste', 'oeste-noroeste', 'noroeste', 'norte-noroeste'],
+    mood: ['Calma. Perfecta para remar.', 'Brisa ligera.', 'Foil y kitesurf con poco viento.', 'Excelente viento para kitesurf.', 'Fuerte. Solo para riders con experiencia.'],
+    windNow: function (dir, gust, mood) { return 'Del ' + dir + ', con ráfagas de ' + gust + '. ' + mood; },
+    windFail: 'No pudimos cargar el pronóstico en este momento. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">Véalo en Windy</a>.'
+  }
+};
+var T = TX[LANG];
 (function () {
   // Phone menu
   var header = document.querySelector('.site-header');
@@ -37,11 +77,11 @@
   if (items.length && window.HTMLDialogElement) {
     var dlg = document.createElement('dialog');
     dlg.className = 'lightbox';
-    dlg.setAttribute('aria-label', 'Photo viewer');
+    dlg.setAttribute('aria-label', T.photoViewer);
     dlg.innerHTML = '<div class="lightbox__bar">' +
-      '<button type="button" class="lightbox__btn" data-step="-1" aria-label="Previous photo">&#8592;</button>' +
-      '<button type="button" class="lightbox__btn" data-step="1" aria-label="Next photo">&#8594;</button>' +
-      '<button type="button" class="lightbox__btn" data-close aria-label="Close">Close</button></div>' +
+      '<button type="button" class="lightbox__btn" data-step="-1" aria-label="' + T.prev + '">&#8592;</button>' +
+      '<button type="button" class="lightbox__btn" data-step="1" aria-label="' + T.next + '">&#8594;</button>' +
+      '<button type="button" class="lightbox__btn" data-close aria-label="' + T.close + '">' + T.close + '</button></div>' +
       '<img alt=""><p class="lightbox__caption"></p>';
     document.body.appendChild(dlg);
     var img = dlg.querySelector('img'), cap = dlg.querySelector('.lightbox__caption'), current = 0;
@@ -96,12 +136,12 @@
   // Availability calendar (reads data/availability.json, which holds booked dates only)
   var box = document.querySelector('[data-availability]');
   if (box) {
-    var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var DOW = ['Mo','Tu','We','Th','Fr','Sa','Su'];
+    var MONTHS = T.months;
+    var DOW = T.dow;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var iso = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
     var addDays = function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; };
-    var nice = function (s) { var d = parse(s); return d.toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }); };
+    var nice = function (s) { var d = parse(s); return d.toLocaleDateString(LOC, { weekday: 'short', day: 'numeric' }); };
     function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
 
     var monthsEl = box.querySelector('.avail__months');
@@ -143,7 +183,7 @@
         var wrap = document.createElement('div');
         var title = document.createElement('p');
         title.className = 'month__title';
-        title.textContent = MONTHS[base.getMonth()] + ' ' + base.getFullYear();
+        title.textContent = (LANG === 'es' ? MONTHS[base.getMonth()].charAt(0).toUpperCase() + MONTHS[base.getMonth()].slice(1) : MONTHS[base.getMonth()]) + ' ' + base.getFullYear();
         var grid = document.createElement('div');
         grid.className = 'month__grid';
         DOW.forEach(function (n) { var h = document.createElement('span'); h.className = 'month__dow'; h.textContent = n; grid.appendChild(h); });
@@ -152,7 +192,7 @@
         var days = new Date(base.getFullYear(), base.getMonth() + 1, 0).getDate();
         for (var dd = 1; dd <= days; dd++) {
           var d = new Date(base.getFullYear(), base.getMonth(), dd), k = iso(d), st = state(d);
-          var label = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+          var label = d.toLocaleDateString(LOC, { weekday: 'long', month: 'long', day: 'numeric' });
           var cell, pickable;
           if (start && !end) pickable = d > parse(start) && d <= limit;
           else pickable = st === 'open';
@@ -160,10 +200,10 @@
             cell = document.createElement('button');
             cell.type = 'button';
             cell.setAttribute('data-date', k);
-            cell.setAttribute('aria-label', label + (start && !end ? ', check out' : ', available'));
+            cell.setAttribute('aria-label', label + (start && !end ? T.checkout : T.available));
           } else {
             cell = document.createElement('span');
-            cell.setAttribute('aria-label', label + (st === 'booked' ? ', booked' : st === 'closed' ? ', closed for the season' : st === 'past' ? '' : ', not available for this stay'));
+            cell.setAttribute('aria-label', label + (st === 'booked' ? T.booked : st === 'closed' ? T.closed : st === 'past' ? '' : T.unavailable));
           }
           cell.className = 'day is-' + st;
           if (start && !end && pickable && st !== 'open') cell.className = 'day is-checkout';
@@ -178,12 +218,12 @@
       prev.disabled = offset <= 0;
       next.disabled = offset >= maxOffset;
       if (!start) {
-        statusEl.innerHTML = 'Tap your <strong>arrival</strong> date to start.';
+        statusEl.innerHTML = T.tapArrival;
       } else if (!end) {
-        statusEl.innerHTML = 'Arriving <strong>' + nice(start) + '</strong>. Now tap your <strong>departure</strong> date.';
+        statusEl.innerHTML = T.arriving(nice(start));
       } else {
         var nights = Math.round((parse(end) - parse(start)) / 864e5);
-        statusEl.innerHTML = '<strong>' + nice(start) + ' to ' + nice(end) + '</strong>, ' + nights + ' night' + (nights === 1 ? '' : 's') + '. Looks open!';
+        statusEl.innerHTML = T.range(nice(start), nice(end), nights);
       }
       goBtn.hidden = !(start && end);
       clearBtn.hidden = !start;
@@ -195,7 +235,7 @@
         var a = f.querySelector('[name="arrival"]'), d = f.querySelector('[name="departure"]');
         if (a && d) {
           if (start) { a.value = start; d.value = end || ''; }
-          if (start && end) statusEl.innerHTML += ' We\u2019ve added them to the form below.';
+          if (start && end) statusEl.innerHTML += T.added;
         }
       }
     }
@@ -225,13 +265,13 @@
         maxOffset = Math.max(0, (json.months_ahead || 18) - perPage);
         if (json.updated) {
           var u = box.querySelector('.avail__updated');
-          u.textContent = 'Updated ' + new Date(json.updated).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' from our booking calendar.';
+          u.textContent = T.updated(new Date(json.updated).toLocaleString(LOC, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }));
         }
         render();
-        if (!json.updated) statusEl.innerHTML = 'Booked dates are being connected and will appear shortly. <a href="inquire.html">Send us your dates</a> and we\'ll confirm.';
+        if (!json.updated) statusEl.innerHTML = T.connecting;
       })
       .catch(function () {
-        statusEl.innerHTML = 'The calendar couldn\'t load just now. <a href="inquire.html">Send us your dates</a> and we\'ll check for you.';
+        statusEl.innerHTML = T.calFail;
       });
   }
 })();
@@ -241,14 +281,10 @@
   var root = document.getElementById('wind-widget');
   if (!root) return;
   var q = function (n) { return root.querySelector('[data-wind="' + n + '"]'); };
-  var dirs = ['north', 'north-northeast', 'northeast', 'east-northeast', 'east', 'east-southeast', 'southeast', 'south-southeast', 'south', 'south-southwest', 'southwest', 'west-southwest', 'west', 'west-northwest', 'northwest', 'north-northwest'];
+  var dirs = T.dirs;
   function color(k) { return k >= 25 ? '#D19A3A' : k >= 15 ? '#0F5C6B' : k >= 12 ? '#6FB1BF' : '#E4E7E6'; }
   function mood(k) {
-    if (k < 8) return 'Calm. Perfect for paddling.';
-    if (k < 12) return 'Light breeze.';
-    if (k < 15) return 'Foil and light-wind kiting.';
-    if (k < 25) return 'Great kiting wind.';
-    return 'Strong. Experienced riders only.';
+    return T.mood[k < 8 ? 0 : k < 12 ? 1 : k < 15 ? 2 : k < 25 ? 3 : 4];
   }
   var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + root.dataset.lat + '&longitude=' + root.dataset.lon +
     '&hourly=wind_speed_10m,wind_gusts_10m&current=wind_speed_10m,wind_gusts_10m,wind_direction_10m' +
@@ -259,7 +295,7 @@
     q('speed').textContent = now;
     q('arrow').removeAttribute('hidden');
     q('needle').setAttribute('transform', 'rotate(' + ((c.wind_direction_10m + 180) % 360) + ' 50 50)');
-    q('dir').textContent = 'From the ' + dirs[Math.round(c.wind_direction_10m / 22.5) % 16] + ', gusting ' + gust + '. ' + mood(c.wind_speed_10m);
+    q('dir').textContent = T.windNow(dirs[Math.round(c.wind_direction_10m / 22.5) % 16], gust, mood(c.wind_speed_10m));
     var start = h.time.indexOf(c.time.slice(0, 13) + ':00');
     if (start < 0) start = 0;
     var end = Math.min(start + 72, h.time.length), max = 30;
@@ -267,14 +303,14 @@
     var bars = q('bars'), days = q('days'), html = '', dh = '', last = '', run = 0;
     for (i = start; i < end; i++) {
       var v = h.wind_speed_10m[i], t = h.time[i], day = t.slice(0, 10);
-      html += '<i title="' + new Date(t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric' }) + ': ' + Math.round(v) + ' kn" style="height:' + Math.max(2, (v / max) * 100) + '%;background:' + color(v) + '"></i>';
+      html += '<i title="' + new Date(t).toLocaleString(LOC, { weekday: 'short', hour: 'numeric' }) + ': ' + Math.round(v) + ' kn" style="height:' + Math.max(2, (v / max) * 100) + '%;background:' + color(v) + '"></i>';
       if (day !== last) { if (last) dh += '<span style="width:' + (run / (end - start) * 100) + '%">' + lab(last) + '</span>'; last = day; run = 0; }
       run++;
     }
     dh += '<span style="width:' + (run / (end - start) * 100) + '%">' + lab(last) + '</span>';
-    function lab(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric' }); }
+    function lab(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOC, { weekday: 'short', day: 'numeric' }); }
     bars.innerHTML = html; days.innerHTML = dh;
   }).catch(function () {
-    q('dir').innerHTML = 'The forecast couldn\'t load just now. <a href="https://www.windy.com/24.050/-109.950?24.050,-109.950,11" rel="noopener">See it on Windy</a>.';
+    q('dir').innerHTML = T.windFail;
   });
 })();

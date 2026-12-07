@@ -1,0 +1,23 @@
+<div class="avail" data-availability="data/availability.json">
+  <div class="avail__top">
+    <div class="avail__legend" aria-hidden="true">
+      <span><i class="swatch swatch--open"></i>Disponible</span>
+      <span><i class="swatch swatch--booked"></i>Reservado</span>
+      <span><i class="swatch swatch--closed"></i>Cerrado por temporada</span>
+      <span><i class="swatch swatch--pick"></i>Sus fechas</span>
+    </div>
+    <div class="avail__nav">
+      <button type="button" data-prev aria-label="Meses anteriores">&#8592;</button>
+      <button type="button" data-next aria-label="Meses siguientes">&#8594;</button>
+    </div>
+  </div>
+  <div class="avail__months"><noscript><p>Active JavaScript para ver el calendario, o <a href="inquire.html">envíenos sus fechas</a>.</p></noscript></div>
+  <div class="avail__foot">
+    <p class="avail__status" aria-live="polite">Cargando el calendario&#8230;</p>
+    <div class="btn-row">
+      <button type="button" class="btn btn--outline avail__clear" hidden>Borrar</button>
+      <a class="btn btn--primary avail__go" href="inquire.html" hidden>Consultar estas fechas</a>
+    </div>
+  </div>
+  <p class="avail__updated"></p>
+</div>

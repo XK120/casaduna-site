@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir _site
           cp *.html _site/
+          cp -r es _site/
           cp -r assets images media data _site/
           cp -r static/. _site/
           touch _site/.nojekyll
