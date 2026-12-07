@@ -362,3 +362,6 @@ html{scroll-padding-top:80px}
 .cl-r::after,.cl-f::after,.cl-l::after{content:"";position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,#c9cfcd 0 3px,#f2f3f2 3px 6px)}
 .cl-r::after{left:50%;right:0}.cl-f::after{left:0;right:0}.cl-l::after{left:0;right:50%}
 .legend i.lg-closed{background:repeating-linear-gradient(45deg,#c9cfcd 0 3px,#f2f3f2 3px 6px)}
+
+/* Buttons and other elements with the hidden attribute must stay hidden */
+[hidden]{display:none !important}
