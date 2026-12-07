@@ -51,7 +51,7 @@ def build():
                         % (url(stem, 'en'), url(stem, 'es'), url(stem, 'en')))
             html = partial('head', lang) + header + '<main id="main">\n' + body.strip() + '\n</main>\n' + partial('footer', lang)
             robots = '<meta name="robots" content="%s">\n' % meta['robots'] if meta.get('robots') else ''
-            for k, v in {'robots': robots + alts, 'canonical': url(stem, lang), 'title': meta['title'], 'description': meta['description'], 'version': version, 'year': year}.items():
+            for k, v in {'robots': robots + alts, 'canonical': url(stem, lang), 'title': meta['title'], 'description': meta['description'], 'version': version, 'year': year, 'root': '/'}.items():
                 html = html.replace('{{%s}}' % k, v)
             if lang == 'es':
                 # pages live one folder down, so shared files are one level up
