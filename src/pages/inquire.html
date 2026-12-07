@@ -1,13 +1,21 @@
 <!--
-title: Inquire | Casa Duna, La Ventana
+title: Book Your Stay | Casa Duna, La Ventana
 description: Send an inquiry to stay at Casa Duna in La Ventana, Baja California Sur. We usually reply within a few hours, in English or Spanish.
 nav: inquire
 header: solid
 -->
-<section class="section">
+<section class="section" id="dates" style="padding-bottom:0">
+  <div class="container">
+    <p class="eyebrow">Availability</p>
+    <h2 class="h2">Pick your dates</h2>
+    <p class="body" style="margin-bottom:24px">Tap an arrival and a departure date and we'll add them to the form below. Not sure of your dates yet? Skip the calendar and just send us your question.</p>
+    {{calendar}}
+  </div>
+</section>
+<section class="section" id="inquire">
   <div class="container split" style="--align:flex-start">
     <div>
-      <p class="eyebrow">Inquire</p>
+      <p class="eyebrow">Book your stay</p>
       <h1 class="h2" style="font-size:clamp(44px,5vw,72px)">We look forward to your stay</h1>
       <p class="body" style="margin-bottom:36px">Please fill out the form so that we can begin a short conversation and secure your stay! We're happy to help in English or Spanish.</p>
       <h2 class="h4">What happens next</h2>
@@ -19,7 +27,6 @@ header: solid
       <h2 class="h4">Property manager</h2>
       <p class="body" style="margin-bottom:24px"><a href="mailto:casadunabaja@gmail.com">casadunabaja@gmail.com</a></p>
       <p class="small">Please note: our replies sometimes go to spam folders, so please be sure to check your spam folder after submission if you don't hear from us within 24hrs.</p>
-      <p class="small" style="margin-top:8px"><a href="rates.html#availability">Check the availability calendar</a> first if you're flexible on dates.</p>
     </div>
     {{> form}}
   </div>

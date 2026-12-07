@@ -188,6 +188,16 @@
       goBtn.hidden = !(start && end);
       clearBtn.hidden = !start;
       if (start && end) goBtn.href = 'inquire.html?arrival=' + start + '&departure=' + end;
+      // On the booking page, drop the chosen dates straight into the form
+      var f = document.querySelector('form.inquiry');
+      if (f) {
+        goBtn.hidden = true;
+        var a = f.querySelector('[name="arrival"]'), d = f.querySelector('[name="departure"]');
+        if (a && d) {
+          if (start) { a.value = start; d.value = end || ''; }
+          if (start && end) statusEl.innerHTML += ' We\u2019ve added them to the form below.';
+        }
+      }
     }
 
     monthsEl.addEventListener('click', function (e) {
@@ -197,7 +207,11 @@
       else end = k;
       render();
     });
-    clearBtn.addEventListener('click', function () { start = end = null; render(); });
+    clearBtn.addEventListener('click', function () {
+      start = end = null;
+      document.querySelectorAll('form.inquiry [name="arrival"], form.inquiry [name="departure"]').forEach(function (el) { el.value = ''; });
+      render();
+    });
     prev.addEventListener('click', function () { offset = Math.max(0, offset - perPage); render(); });
     next.addEventListener('click', function () { offset = Math.min(maxOffset, offset + perPage); render(); });
 
